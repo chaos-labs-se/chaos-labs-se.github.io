@@ -16,17 +16,16 @@
       try {
         savedTheme = localStorage.getItem("chaos-labs-theme");
       } catch (error) {}
-      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       var theme = savedTheme === "dark" || savedTheme === "light"
         ? savedTheme
-        : (systemDark ? "dark" : "light");
+        : "light";
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#101722" : "#f3f1eb");
     }());
   </script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/space-grotesk-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,10 +39,10 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a class="nav-approach" href="#approach">Approach</a>
       <a href="#principles">Principles</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
         <span class="theme-toggle-symbol" aria-hidden="true">◐</span>
-        <span class="theme-label-light">Light</span>
-        <span class="theme-label-dark">Dark</span>
+        <span class="theme-label-to-dark">Dark</span>
+        <span class="theme-label-to-light">Light</span>
       </button>
       <a class="nav-github" href="https://github.com/chaos-labs-se">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
@@ -207,24 +206,16 @@
     (function () {
       var root = document.documentElement;
       var storageKey = "chaos-labs-theme";
-      var systemTheme = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
       var buttons = document.querySelectorAll("[data-theme-toggle]");
-
-      function getSavedTheme() {
-        try {
-          return localStorage.getItem(storageKey);
-        } catch (error) {
-          return null;
-        }
-      }
 
       function applyTheme(theme) {
         var isDark = theme === "dark";
+        var actionLabel = isDark ? "Switch to light mode" : "Switch to dark mode";
         root.dataset.theme = isDark ? "dark" : "light";
         document.querySelector('meta[name="theme-color"]').setAttribute("content", isDark ? "#101722" : "#f3f1eb");
         buttons.forEach(function (button) {
-          button.setAttribute("aria-pressed", String(isDark));
-          button.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+          button.setAttribute("aria-label", actionLabel);
+          button.title = actionLabel;
         });
       }
 
@@ -239,15 +230,6 @@
       });
 
       applyTheme(root.dataset.theme);
-
-      if (systemTheme) {
-        systemTheme.addEventListener("change", function (event) {
-          var savedTheme = getSavedTheme();
-          if (savedTheme !== "dark" && savedTheme !== "light") {
-            applyTheme(event.matches ? "dark" : "light");
-          }
-        });
-      }
     }());
   </script>
 </body>
