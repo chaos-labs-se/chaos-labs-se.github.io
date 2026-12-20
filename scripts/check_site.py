@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kontrollera HTML, lokala resurser och interna länkar utan nätverksberoenden."""
+"""Check HTML, local resources and internal links without network dependencies."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -38,7 +38,7 @@ class Page(HTMLParser):
         element_id = attributes.get("id")
         if element_id:
             if element_id in self.ids:
-                self.error(f"dubblett av id '{element_id}'")
+                self.error(f"duplicate id '{element_id}'")
             self.ids.add(element_id)
 
         for attribute in ("href", "src"):
@@ -61,7 +61,7 @@ def main() -> int:
         path for path in ROOT.rglob("*.html") if ".git" not in path.parts
     )
     if not paths:
-        print("Inga HTML-filer hittades.", file=sys.stderr)
+        print("No HTML files found.", file=sys.stderr)
         return 1
 
     pages: dict[Path, Page] = {}
@@ -72,11 +72,11 @@ def main() -> int:
             page.feed(path.read_text(encoding="utf-8"))
             page.close()
         except (UnicodeError, ValueError) as exc:
-            page.error(f"HTML kunde inte läsas: {exc}", 1)
+            page.error(f"HTML could not be read: {exc}", 1)
         for required, description in (
-            (page.has_doctype, "HTML5-doctype saknas"),
-            (page.has_lang, "lang-attribut på <html> saknas"),
-            (page.has_title, "<title> saknas"),
+            (page.has_doctype, "HTML5 doctype missing"),
+            (page.has_lang, "lang attribute on <html> missing"),
+            (page.has_title, "<title> missing"),
         ):
             if not required:
                 page.error(description, 1)
@@ -87,7 +87,7 @@ def main() -> int:
         for reference, line in page.references:
             reference = reference.strip()
             if not reference:
-                page.error("tom länk eller resursreferens", line)
+                page.error("empty link or resource reference", line)
                 continue
             parsed = urlsplit(reference)
             if parsed.scheme or parsed.netloc:
@@ -95,17 +95,17 @@ def main() -> int:
 
             target = local_target(source, reference).resolve()
             if target != ROOT and ROOT not in target.parents:
-                page.error(f"sökvägen lämnar sajten: {reference}", line)
+                page.error(f"path leaves the site: {reference}", line)
                 continue
             if target.is_dir():
                 target = target / "index.html"
             if not target.is_file():
-                page.error(f"lokal fil saknas: {reference}", line)
+                page.error(f"local file missing: {reference}", line)
                 continue
 
             fragment = unquote(parsed.fragment)
             if fragment and target in pages and fragment not in pages[target].ids:
-                page.error(f"ankaret saknas: {reference}", line)
+                page.error(f"anchor missing: {reference}", line)
                 continue
             checked_references += 1
 
@@ -115,7 +115,7 @@ def main() -> int:
         print("\n".join(dict.fromkeys(errors)), file=sys.stderr)
         return 1
 
-    print(f"Kontrollerade {len(pages)} HTML-filer och {checked_references} lokala referenser.")
+    print(f"Checked {len(pages)} HTML files and {checked_references} local references.")
     return 0
 
 
