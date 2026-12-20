@@ -30,7 +30,7 @@ an exploration. Do not invent projects, customers or product claims.
 
 ## Fonts
 
-[Anybody](https://github.com/Etcetera-Type-Co/Anybody) and
+[Space Grotesk](https://github.com/floriankarsten/space-grotesk) and
 [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)
 are distributed under the SIL Open Font License 1.1. Their licence files are in
 `assets/fonts/`. The fonts are served locally, so visitors are not sent to a
