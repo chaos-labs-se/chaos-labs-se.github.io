@@ -23,17 +23,55 @@
   --ink: #141b29;
   --muted: #58605f;
   --line: #c9cbc4;
+  --accent: #2745c7;
+  --button-bg: #2745c7;
+  --button-hover-bg: #183098;
+  --button-text: #fff;
   --blue: #2745c7;
-  --blue-dark: #183098;
+  --panel-muted: #dbe2ff;
   --dark: #111b2d;
   --dark-muted: #b8c0cc;
   --dark-line: #364154;
   --mint: #dfe7d8;
+  --card-bg: rgba(251, 250, 246, 0.42);
+  --mark-line: rgba(20, 27, 41, 0.25);
+  --focus: #2745c7;
+  --on-ink: #fff;
+  --selection-text: #fff;
   --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --max-width: 1440px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101722;
+  --surface: #17212e;
+  --ink: #edece6;
+  --muted: #aab3bc;
+  --line: #35414e;
+  --accent: #a9b9ff;
+  --button-bg: #a9b9ff;
+  --button-hover-bg: #c3ceff;
+  --button-text: #101722;
+  --blue: #2a44a5;
+  --panel-muted: #dbe2ff;
+  --dark: #0a111c;
+  --dark-muted: #b8c0cc;
+  --dark-line: #364154;
+  --mint: #182824;
+  --card-bg: rgba(23, 33, 46, 0.55);
+  --mark-line: rgba(237, 236, 230, 0.3);
+  --focus: #bdcaff;
+  --on-ink: #101722;
+  --selection-text: #101722;
+}
+
+html[data-theme="dark"] .brand-mark,
+html[data-theme="dark"] .open-work-mark img {
+  filter: brightness(0) invert(1);
 }
 
 *,
@@ -58,8 +96,8 @@ body {
 }
 
 ::selection {
-  background: var(--blue);
-  color: #fff;
+  background: var(--accent);
+  color: var(--selection-text);
 }
 
 a {
@@ -80,7 +118,7 @@ ol {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus);
   outline-offset: 5px;
 }
 
@@ -91,7 +129,7 @@ ol {
   z-index: 100;
   padding: 0.65rem 1rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   font-family: var(--mono);
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -164,7 +202,7 @@ nav > a:not(.nav-github) {
 
 nav > a:not(.nav-github):hover,
 .site-footer a:hover {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .nav-github {
@@ -180,7 +218,56 @@ nav > a:not(.nav-github):hover,
 
 .nav-github:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
+}
+
+.theme-toggle {
+  display: none;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  appearance: none;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+html[data-theme] .theme-toggle {
+  display: inline-flex;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.theme-toggle-symbol {
+  font-family: var(--display);
+  font-size: 1rem;
+  line-height: 0.8;
+}
+
+.theme-label-dark,
+html[data-theme="dark"] .theme-label-light {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-label-dark {
+  display: inline;
+}
+
+.back-short {
+  display: none;
 }
 
 .hero {
@@ -222,7 +309,7 @@ nav > a:not(.nav-github):hover,
   width: 0.5rem;
   height: 0.5rem;
   flex: 0 0 auto;
-  background: var(--blue);
+  background: var(--accent);
   border-radius: 50%;
   box-shadow: 0 0 0 4px rgba(39, 69, 199, 0.12);
 }
@@ -253,7 +340,7 @@ h1 span {
 }
 
 .hero-title-accent {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .hero-intro {
@@ -299,12 +386,12 @@ h1 span {
 }
 
 .button-primary {
-  background: var(--blue);
-  color: #fff;
+  background: var(--button-bg);
+  color: var(--button-text);
 }
 
 .button-primary:hover {
-  background: var(--blue-dark);
+  background: var(--button-hover-bg);
 }
 
 .text-link {
@@ -322,7 +409,7 @@ h1 span {
 }
 
 .text-link:hover {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .hero-panel {
@@ -353,7 +440,7 @@ h1 span {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  color: #dbe2ff;
+  color: var(--panel-muted);
 }
 
 .seal {
@@ -438,7 +525,7 @@ h1 span {
   display: grid;
   grid-template-columns: repeat(2, auto);
   gap: 0.2rem 1rem;
-  color: #dbe2ff;
+  color: var(--panel-muted);
   font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.04em;
@@ -480,7 +567,7 @@ h1 span {
 }
 
 .signal-strip span {
-  color: var(--blue);
+  color: var(--accent);
   font-family: var(--mono);
   font-size: 0.62rem;
 }
@@ -491,7 +578,7 @@ h1 span {
 
 .section-label {
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .section-heading {
@@ -540,7 +627,7 @@ h2 {
   flex-direction: column;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: rgba(251, 250, 246, 0.42);
+  background: var(--card-bg);
 }
 
 .card-index {
@@ -664,7 +751,7 @@ h2 {
 }
 
 .principle-number {
-  color: var(--blue);
+  color: var(--accent);
   font-family: var(--mono);
   font-size: 0.7rem;
 }
@@ -699,7 +786,7 @@ h2 {
   display: grid;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid rgba(20, 27, 41, 0.25);
+  border: 1px solid var(--mark-line);
   border-radius: 50%;
 }
 
@@ -869,7 +956,7 @@ h2 {
   }
 
   .brand-location,
-  .nav-approach {
+  nav > a:not(.nav-github) {
     display: none;
   }
 
@@ -878,10 +965,23 @@ h2 {
     font-size: 0.61rem;
   }
 
-  .nav-github {
+  .nav-github,
+  .theme-toggle {
     min-height: 2.5rem;
-    padding: 0.55rem 0.8rem;
-    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .theme-toggle {
+    font-size: 0.61rem;
+  }
+
+  .back-full {
+    display: none;
+  }
+
+  .back-short {
+    display: inline;
   }
 
   .hero {
@@ -1008,12 +1108,35 @@ h2 {
 }
 
 @media (max-width: 390px) {
-  .brand-name {
-    font-size: 0.85rem;
+  .site-header {
+    gap: 0.75rem;
   }
 
-  nav > a:not(.nav-github) {
-    display: none;
+  .brand {
+    gap: 0.55rem;
+  }
+
+  .brand-mark {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .brand-name {
+    font-size: 0.8rem;
+  }
+
+  nav {
+    gap: 0.6rem;
+  }
+
+  .nav-github,
+  .theme-toggle {
+    padding: 0.5rem 0.65rem;
+    gap: 0.4rem;
+  }
+
+  .theme-toggle {
+    font-size: 0.58rem;
   }
 
   .panel-caption {
