@@ -257,12 +257,12 @@ html[data-theme] .theme-toggle {
   line-height: 0.8;
 }
 
-.theme-label-dark,
-html[data-theme="dark"] .theme-label-light {
+.theme-label-to-light,
+html[data-theme="dark"] .theme-label-to-dark {
   display: none;
 }
 
-html[data-theme="dark"] .theme-label-dark {
+html[data-theme="dark"] .theme-label-to-light {
   display: inline;
 }
 
