@@ -1,10 +1,9 @@
 /* Chaos Labs. One mark, two tones, no theatre. */
 
 @font-face {
-  font-family: "Anybody";
-  src: url("fonts/anybody-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 50% 150%;
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk-variable.ttf") format("truetype");
+  font-weight: 300 700;
   font-display: swap;
 }
 
@@ -23,7 +22,7 @@
   --ink: #f2f1ed;
   --muted: #9b9b9f;
   --line: #323235;
-  --display: "Anybody", "Arial Narrow", sans-serif;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --gutter: clamp(1.25rem, 4vw, 4rem);
