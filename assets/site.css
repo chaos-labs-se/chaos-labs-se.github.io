@@ -4,6 +4,7 @@
   font-family: "Space Grotesk";
   src: url("fonts/space-grotesk-variable.ttf") format("truetype");
   font-weight: 300 700;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -45,7 +46,7 @@ body {
   color: var(--ink);
   font-family: var(--text);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 body::before {
@@ -149,10 +150,9 @@ img {
 .brand-name {
   font-family: var(--display);
   font-size: 1rem;
-  font-stretch: 80%;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
 }
 
 nav {
@@ -247,13 +247,12 @@ h3 {
 }
 
 h1 {
-  max-width: 8ch;
+  max-width: 10ch;
   margin-bottom: clamp(3rem, 6vw, 5rem);
-  font-size: clamp(4.5rem, 10.7vw, 10.5rem);
-  font-stretch: 72%;
-  font-weight: 850;
-  letter-spacing: -0.055em;
-  line-height: 0.76;
+  font-size: clamp(4rem, 9.2vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
   text-transform: uppercase;
 }
 
@@ -313,6 +312,10 @@ h1 .outline {
   color: var(--muted);
 }
 
+.sigil-meta span {
+  white-space: nowrap;
+}
+
 .sigil-meta span:last-child {
   text-align: right;
 }
@@ -328,9 +331,9 @@ h1 .outline {
   margin-bottom: 0;
   font-family: var(--display);
   font-size: clamp(1.5rem, 2.5vw, 2.5rem);
-  font-stretch: 80%;
-  font-weight: 700;
-  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
@@ -374,11 +377,10 @@ h1 .outline {
 
 h2 {
   margin-bottom: 0;
-  font-size: clamp(3.25rem, 6.5vw, 6.5rem);
-  font-stretch: 76%;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.86;
+  font-size: clamp(2.75rem, 5.8vw, 5.75rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
   text-transform: uppercase;
 }
 
@@ -425,12 +427,12 @@ h2 {
 }
 
 .focus-grid h3 {
-  max-width: 10ch;
+  max-width: 12ch;
   margin-bottom: 1.25rem;
-  font-size: clamp(2rem, 3.2vw, 3rem);
-  font-stretch: 82%;
-  font-weight: 700;
-  line-height: 0.95;
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
@@ -472,11 +474,10 @@ h2 {
 
 .principle-list h3 {
   margin-bottom: 0;
-  font-size: clamp(2.4rem, 5vw, 4.75rem);
-  font-stretch: 78%;
-  font-weight: 750;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  font-size: clamp(2.25rem, 4.5vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
   text-transform: uppercase;
 }
 
@@ -561,7 +562,7 @@ h2 {
   }
 
   h1 {
-    font-size: clamp(4.5rem, 11vw, 7.5rem);
+    font-size: clamp(3.75rem, 11vw, 7rem);
   }
 
   .hero-intro {
@@ -627,15 +628,15 @@ h2 {
   }
 
   h1 {
-    font-size: clamp(4.1rem, 20vw, 7rem);
+    font-size: clamp(3rem, 14vw, 5.5rem);
   }
 
   .hero-sigil {
     display: grid;
     padding: 2rem 0;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: end;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
     border-top: 1px solid var(--line);
     border-left: 0;
   }
@@ -645,7 +646,7 @@ h2 {
   }
 
   .hero-sigil > p {
-    text-align: right;
+    text-align: left;
   }
 
   .signal-strip {
@@ -663,7 +664,7 @@ h2 {
   }
 
   h2 {
-    font-size: clamp(3rem, 14vw, 5rem);
+    font-size: clamp(2.5rem, 11vw, 4.5rem);
   }
 
   .principle-list li {
@@ -672,7 +673,7 @@ h2 {
   }
 
   .principle-list h3 {
-    font-size: clamp(2.2rem, 11vw, 3.5rem);
+    font-size: clamp(2rem, 9vw, 3.25rem);
   }
 
   .lab-link {
@@ -681,7 +682,7 @@ h2 {
   }
 
   .lab-link h2 {
-    font-size: clamp(2.25rem, 10vw, 4rem);
+    font-size: clamp(2rem, 8.5vw, 3.5rem);
   }
 
   .github-link span:first-child {
