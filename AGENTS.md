@@ -24,6 +24,7 @@ on the internet.
 | `assets/site.css` | Visual design and responsive layouts |
 | `assets/site.js` | Light/dark theme behavior and localized control labels |
 | `assets/locale.js` | Locale detection, redirects and not-found translations |
+| `assets/images/` | Responsive local photography and credit record |
 | `assets/` | Logo, favicon and locally served fonts (SIL OFL 1.1) |
 | `scripts/check_site.py` | Static check of HTML, local resources and internal links |
 | `.github/workflows/site-check.yml` | Runs `scripts/check_site.py` on pull requests |
@@ -49,6 +50,10 @@ on the internet.
   an exploration. Do not invent projects, customers or product claims.
 - **Keep it dependency-free.** No build step, no external requests, no
   third-party fonts or scripts. Fonts are served locally from `assets/fonts/`.
+- **Keep photography licensed and local.** Verify the stock-photo license
+  before use, record its source and photographer in `assets/images/CREDITS.md`,
+  and serve optimized local files with localized alt text. Never hotlink stock
+  images.
 - **Preserve localization.** Keep `/sv/` in Swedish and `/en/` in English,
   including metadata and ARIA labels. `/` routes a primary Swedish browser
   locale to `/sv/` and every other locale to `/en/`; an unavailable browser

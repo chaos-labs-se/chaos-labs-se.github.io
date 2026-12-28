@@ -40,11 +40,19 @@ http://localhost:8000/sv/ and http://localhost:8000/en/.
 - `assets/site.css`: visual design and responsive layouts
 - `assets/site.js`: light/dark theme behavior and localized control labels
 - `assets/locale.js`: locale detection, redirects and not-found translations
+- `assets/images/`: responsive local photography and its credit record
 - `assets/logo.png`: the Chaos Labs mark
 
 Keep the public copy honest in both locales: describe work that exists or
 clearly describe it as an exploration. Do not invent projects, customers or
 product claims.
+
+## Photography
+
+Homepage photographs are served locally in AVIF, WebP and JPEG formats at two
+widths. Their sources, photographers and license references are recorded in
+`assets/images/CREDITS.md`. The images are used under the
+[Pexels license](https://www.pexels.com/license/) and are never hotlinked.
 
 ## Fonts
 
