@@ -18,23 +18,23 @@
 
 :root {
   color-scheme: light;
-  --paper: #f5f4ef;
-  --surface: #fffdf8;
-  --ink: #17213a;
-  --muted: #5d6470;
-  --line: #d6d8d2;
-  --accent: #2745c7;
-  --accent-soft: #e4e8ff;
-  --button-bg: #2745c7;
-  --button-hover-bg: #183098;
-  --button-text: #fff;
-  --dark: #111b2d;
-  --dark-ink: #f5f4ef;
-  --dark-muted: #b8c0cc;
-  --dark-line: #364154;
-  --focus: #2745c7;
-  --on-ink: #fff;
-  --selection-text: #fff;
+  --paper: #f4f4f4;
+  --surface: #fafafa;
+  --ink: #181818;
+  --muted: #666666;
+  --line: #d8d8d8;
+  --accent: #5f5f5f;
+  --accent-soft: #e7e7e7;
+  --button-bg: #181818;
+  --button-hover-bg: #3d3d3d;
+  --button-text: #ffffff;
+  --dark: #191919;
+  --dark-ink: #f5f5f5;
+  --dark-muted: #b8b8b8;
+  --dark-line: #3d3d3d;
+  --focus: #5f5f5f;
+  --on-ink: #ffffff;
+  --selection-text: #ffffff;
   --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -44,23 +44,23 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101722;
-  --surface: #17212e;
-  --ink: #edece6;
-  --muted: #aab3bc;
-  --line: #35414e;
-  --accent: #a9b9ff;
-  --accent-soft: #1d2a4a;
-  --button-bg: #a9b9ff;
-  --button-hover-bg: #c3ceff;
-  --button-text: #101722;
-  --dark: #0a111c;
-  --dark-ink: #f5f4ef;
-  --dark-muted: #b8c0cc;
-  --dark-line: #364154;
-  --focus: #bdcaff;
-  --on-ink: #101722;
-  --selection-text: #101722;
+  --paper: #121212;
+  --surface: #1c1c1c;
+  --ink: #f0f0f0;
+  --muted: #a8a8a8;
+  --line: #3a3a3a;
+  --accent: #c7c7c7;
+  --accent-soft: #2a2a2a;
+  --button-bg: #f0f0f0;
+  --button-hover-bg: #ffffff;
+  --button-text: #181818;
+  --dark: #0c0c0c;
+  --dark-ink: #f5f5f5;
+  --dark-muted: #b8b8b8;
+  --dark-line: #3a3a3a;
+  --focus: #f0f0f0;
+  --on-ink: #181818;
+  --selection-text: #181818;
 }
 
 html[data-theme="dark"] .brand-mark {
@@ -610,21 +610,6 @@ h1 span {
   font-size: clamp(3.5rem, 7vw, 6.5rem);
 }
 
-.page-hero-intro {
-  display: grid;
-  max-width: 62rem;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.65fr);
-  gap: 3rem;
-  align-items: start;
-}
-
-.page-note {
-  max-width: 25rem;
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
 .solutions-section {
   padding-bottom: clamp(4rem, 8vw, 7rem);
 }
@@ -773,8 +758,7 @@ h1 span {
     order: 1;
   }
 
-  .hero-intro,
-  .page-hero-intro {
+  .hero-intro {
     grid-template-columns: 1fr;
     gap: 1.5rem;
     align-items: start;
@@ -926,10 +910,6 @@ h1 span {
 
   .site-footer p:nth-child(2) {
     display: none;
-  }
-
-  .page-hero-intro {
-    gap: 1rem;
   }
 
   .solution-row {

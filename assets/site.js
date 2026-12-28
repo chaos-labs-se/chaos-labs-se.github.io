@@ -20,7 +20,7 @@
       : (swedish ? "Byt till mörkt läge" : "Switch to dark mode");
     root.dataset.theme = isDark ? "dark" : "light";
     if (themeColor) {
-      themeColor.setAttribute("content", isDark ? "#101722" : "#f5f4ef");
+      themeColor.setAttribute("content", isDark ? "#121212" : "#f4f4f4");
     }
     document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
       button.setAttribute("aria-label", actionLabel);
