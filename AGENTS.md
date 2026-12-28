@@ -21,7 +21,6 @@ on the internet.
 | `sv/` and `en/` | Localized homepages |
 | `404.html` | Locale-aware not-found page |
 | `assets/site.css` | Visual design and responsive layouts |
-| `assets/site.js` | Light/dark theme behavior and localized control labels |
 | `assets/locale.js` | Locale detection, redirects and not-found translations |
 | `assets/images/` | Responsive local photography and credit record |
 | `assets/` | Logo, favicon and locally served fonts (SIL OFL 1.1) |
@@ -53,9 +52,10 @@ on the internet.
   before use, record its source and photographer in `assets/images/CREDITS.md`,
   and serve optimized local files with localized alt text. Never hotlink stock
   images.
-- **Keep the interface monochrome.** Use neutral black, white and grey for
-  text, buttons, focus states and backgrounds in both themes. Photography may
-  remain in color.
+- **Keep the interface monochrome and light-only.** Use neutral black, white
+  and grey for text, buttons, focus states and backgrounds. Do not add theme
+  switching or saved theme preferences. Photography may remain in color, and
+  the static vision band may retain its dark contrast.
 - **Use the selected typefaces.** Public Sans is the display and heading font;
   Atkinson Hyperlegible Next is the body font. Keep their files and OFL
   licenses under `assets/fonts/` and do not add third-party font requests.
@@ -66,7 +66,7 @@ on the internet.
   Router pages must offer explicit language links without JavaScript. Keep
   language links and `hreflang` alternates in sync.
 - **Preserve accessibility.** Keep the `lang` attribute, skip link, ARIA
-  labels, focus styles and the light/dark theme support intact.
+  labels and focus styles intact.
 - **Documentation in English.** Comments, documentation and commit messages
   are written in English. Public website copy follows the localization rule
   above.

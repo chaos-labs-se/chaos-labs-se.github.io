@@ -22,9 +22,6 @@
     document.querySelectorAll("[data-aria-sv][data-aria-en]").forEach(function (element) {
       element.setAttribute("aria-label", element.getAttribute("data-aria-" + locale));
     });
-    document.querySelectorAll("[data-title-sv][data-title-en]").forEach(function (element) {
-      element.setAttribute("title", element.getAttribute("data-title-" + locale));
-    });
     document.querySelectorAll("[data-href-sv][data-href-en]").forEach(function (element) {
       element.setAttribute("href", element.getAttribute("data-href-" + locale));
     });

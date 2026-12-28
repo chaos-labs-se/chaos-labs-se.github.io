@@ -7,10 +7,10 @@ Live at **https://chaos-labs-se.github.io**.
 
 ## Stack
 
-Plain HTML and CSS with small vanilla JavaScript files for locale routing,
-localized not-found content and the theme toggle. There is no build step,
-framework or third-party request. GitHub Pages serves the files on `main` as
-they are.
+Plain HTML and CSS with a small vanilla JavaScript file for locale routing
+and localized not-found content. The site uses a fixed light color scheme.
+There is no build step, framework or third-party request. GitHub Pages serves
+the files on `main` as they are.
 
 ## Locales
 
@@ -37,7 +37,6 @@ http://localhost:8000/sv/ and http://localhost:8000/en/.
 - `sv/` and `en/`: localized homepages
 - `404.html`: locale-aware not-found page
 - `assets/site.css`: visual design and responsive layouts
-- `assets/site.js`: light/dark theme behavior and localized control labels
 - `assets/locale.js`: locale detection, redirects and not-found translations
 - `assets/images/`: responsive local photography and its credit record
 - `assets/logo.png`: the Chaos Labs mark
