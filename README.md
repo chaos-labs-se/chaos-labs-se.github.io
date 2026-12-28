@@ -56,8 +56,8 @@ widths. Their sources, photographers and license references are recorded in
 
 ## Fonts
 
-[Space Grotesk](https://github.com/floriankarsten/space-grotesk) and
+[Public Sans](https://github.com/uswds/public-sans) is used for headings and
 [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)
-are distributed under the SIL Open Font License 1.1. Their licence files are in
-`assets/fonts/`. The fonts are served locally, so visitors are not sent to a
-third-party font provider.
+for body text. Both are distributed under the SIL Open Font License 1.1. Their
+licence files are in `assets/fonts/`. The fonts are served locally, so visitors
+are not sent to a third-party font provider.

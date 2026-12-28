@@ -57,6 +57,9 @@ on the internet.
 - **Keep the interface monochrome.** Use neutral black, white and grey for
   text, buttons, focus states and backgrounds in both themes. Photography may
   remain in color.
+- **Use the selected typefaces.** Public Sans is the display and heading font;
+  Atkinson Hyperlegible Next is the body font. Keep their files and OFL
+  licenses under `assets/fonts/` and do not add third-party font requests.
 - **Preserve localization.** Keep `/sv/` in Swedish and `/en/` in English,
   including metadata and ARIA labels. `/` routes a primary Swedish browser
   locale to `/sv/` and every other locale to `/en/`; an unavailable browser
