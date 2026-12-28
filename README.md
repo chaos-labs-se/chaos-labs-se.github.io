@@ -7,8 +7,20 @@ Live at **https://chaos-labs-se.github.io**.
 
 ## Stack
 
-Plain HTML and CSS with no build step, JavaScript or third-party requests.
-GitHub Pages serves the files on `main` as they are.
+Plain HTML and CSS with small vanilla JavaScript files for locale routing,
+localized not-found content and the theme toggle. There is no build step,
+framework or third-party request. GitHub Pages serves the files on `main` as
+they are.
+
+## Locales
+
+- `/sv/` contains the Swedish site and is the default locale.
+- `/en/` contains the English site.
+- `/` and the legacy `/solutions/` URL inspect the primary browser language.
+  Swedish sends visitors to `/sv/`; every other language sends them to `/en/`.
+- An unavailable browser language defaults to Swedish. Router pages show
+  explicit Swedish and English links when JavaScript is unavailable. Direct
+  locale URLs do not redirect, and language links allow manual switching.
 
 ## Run locally
 
@@ -16,17 +28,23 @@ GitHub Pages serves the files on `main` as they are.
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000.
+Open http://localhost:8000/ for locale routing, or go directly to
+http://localhost:8000/sv/ and http://localhost:8000/en/.
 
 ## Structure
 
-- `index.html`: content and page structure
+- `index.html`: locale router for the homepage
+- `sv/` and `en/`: localized homepages and solutions overviews
+- `solutions/index.html`: locale router for the legacy solutions URL
+- `404.html`: locale-aware not-found page
 - `assets/site.css`: visual design and responsive layouts
+- `assets/site.js`: light/dark theme behavior and localized control labels
+- `assets/locale.js`: locale detection, redirects and not-found translations
 - `assets/logo.png`: the Chaos Labs mark
-- `404.html`: the not-found page
 
-Keep the public copy honest: describe work that exists or clearly label it as
-an exploration. Do not invent projects, customers or product claims.
+Keep the public copy honest in both locales: describe work that exists or
+clearly describe it as an exploration. Do not invent projects, customers or
+product claims.
 
 ## Fonts
 

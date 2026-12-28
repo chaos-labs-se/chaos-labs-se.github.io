@@ -1,236 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chaos Labs | European AI, open by design</title>
-  <meta name="description" content="Chaos Labs is an independent engineering lab in Stockholm exploring open, inspectable AI infrastructure with real freedom to choose models, providers, tools and runtime.">
-  <meta property="og:title" content="Chaos Labs | European AI, open by design">
-  <meta property="og:description" content="Open, inspectable AI infrastructure with real freedom to choose and change your stack.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://chaos-labs-se.github.io/">
-  <meta name="theme-color" content="#f3f1eb">
-  <script>
-    (function () {
-      var savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem("chaos-labs-theme");
-      } catch (error) {}
-      var theme = savedTheme === "dark" || savedTheme === "light"
-        ? savedTheme
-        : "light";
-      document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#101722" : "#f3f1eb");
-    }());
-  </script>
-  <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="preload" href="assets/fonts/space-grotesk-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=6">
+  <title>Chaos Labs</title>
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="canonical" href="https://chaos-labs-se.github.io/">
+  <link rel="alternate" hreflang="sv" href="https://chaos-labs-se.github.io/sv/">
+  <link rel="alternate" hreflang="en" href="https://chaos-labs-se.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://chaos-labs-se.github.io/">
+  <script src="/assets/locale.js" data-locale-path="/"></script>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/site.css?v=8">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Chaos Labs, back to top">
-      <img class="brand-mark" src="assets/logo.png" alt="" width="42" height="42">
-      <span class="brand-name">CHAOS LABS</span>
-      <span class="brand-location">STHLM / EU</span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-approach" href="#approach">Approach</a>
-      <a href="#principles">Principles</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
-        <span class="theme-toggle-symbol" aria-hidden="true">◐</span>
-        <span class="theme-label-to-dark">Dark</span>
-        <span class="theme-label-to-light">Light</span>
-      </button>
-      <a class="nav-github" href="https://github.com/chaos-labs-se">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-main">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent AI engineering lab / Stockholm, Sweden</p>
-        <h1 id="hero-title">
-          <span>European AI.</span>
-          <span class="hero-title-accent">Open by design.</span>
-        </h1>
-        <div class="hero-intro">
-          <p>We explore open, inspectable AI infrastructure with real freedom to choose models, providers, tools and where systems run.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/chaos-labs-se">Explore the open work <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#approach">Our approach <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-      </div>
-
-      <aside class="hero-panel" aria-label="Chaos Labs design focus: control, openness and portability">
-        <div class="panel-meta"><span>Sovereignty / in practice</span><span>59.33° N</span></div>
-        <div class="seal" aria-hidden="true">
-          <span class="seal-label seal-label-top">Open systems</span>
-          <div class="seal-core"><img src="assets/logo.png" alt="" width="112" height="112"></div>
-          <span class="seal-label seal-label-bottom">Shared control</span>
-        </div>
-        <div class="panel-caption">
-          <p>Your stack.<br>Your choices.</p>
-          <ul aria-label="Choices we design for">
-            <li>Models</li>
-            <li>Providers</li>
-            <li>Tools</li>
-            <li>Runtime</li>
-          </ul>
-        </div>
-      </aside>
-    </section>
-
-    <ul class="signal-strip" aria-label="What Chaos Labs stands for">
-      <li><span>01</span> Built in Sweden</li>
-      <li><span>02</span> Open source</li>
-      <li><span>03</span> Digital sovereignty</li>
-      <li><span>04</span> No lock-in</li>
-    </ul>
-
-    <section class="section approach" id="approach" aria-labelledby="approach-title">
-      <p class="section-label">01 / What we are exploring</p>
-      <div class="section-heading">
-        <h2 id="approach-title">No lock-in is a design constraint.</h2>
-        <div class="section-copy">
-          <p>Chaos Labs is an independent engineering lab in Stockholm. We explore open, inspectable AI infrastructure for European teams that want to understand and own their stack.</p>
-          <p>The work is ongoing. We test ideas in small experiments and share what can be shared, rather than promise a finished platform.</p>
-          <a class="text-link" href="https://github.com/orgs/chaos-labs-se/repositories">Browse the repositories <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-
-      <div class="choice-grid">
-        <article class="choice-card">
-          <p class="card-index">Choice / 01</p>
-          <h3>Choose the model.</h3>
-          <p>Use the model that fits the task. Keep the surrounding workflow independent enough to make a different choice later.</p>
-          <span class="card-tag">Model portability</span>
-        </article>
-        <article class="choice-card">
-          <p class="card-index">Choice / 02</p>
-          <h3>Change the provider.</h3>
-          <p>Avoid hard-wiring the application to one vendor. Clear boundaries make it easier to respond when needs or terms change.</p>
-          <span class="card-tag">Open interfaces</span>
-        </article>
-        <article class="choice-card">
-          <p class="card-index">Choice / 03</p>
-          <h3>Decide where it runs.</h3>
-          <p>Explore local machines, private environments and European infrastructure. Let data and workload shape the deployment.</p>
-          <span class="card-tag">Runtime freedom</span>
-        </article>
-        <article class="choice-card">
-          <p class="card-index">Choice / 04</p>
-          <h3>Replace the tools.</h3>
-          <p>Prefer portable tools and documented interfaces. A useful component should be possible to inspect, replace or remove.</p>
-          <span class="card-tag">Composable systems</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="sovereignty" aria-labelledby="sovereignty-title">
-      <div class="sovereignty-inner">
-        <div class="sovereignty-heading">
-          <p class="section-label">02 / A working definition</p>
-          <h2 id="sovereignty-title">Sovereignty is the ability to choose. And to change your mind.</h2>
-          <p>For us, digital sovereignty is practical, not decorative. It means knowing how a system works, where data goes and what it takes to move.</p>
-        </div>
-        <ol class="control-list">
-          <li>
-            <span class="control-number">01</span>
-            <div><h3>Visibility</h3><p>Data flows and system behaviour can be inspected.</p></div>
-          </li>
-          <li>
-            <span class="control-number">02</span>
-            <div><h3>Portability</h3><p>Models, providers and tools can be replaced.</p></div>
-          </li>
-          <li>
-            <span class="control-number">03</span>
-            <div><h3>Operability</h3><p>The stack can be understood and run by your own team.</p></div>
-          </li>
-          <li>
-            <span class="control-number">04</span>
-            <div><h3>Exit</h3><p>Leaving a component does not mean starting over.</p></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section principles" id="principles" aria-labelledby="principles-title">
-      <p class="section-label">03 / How we build</p>
-      <div class="principles-heading">
-        <h2 id="principles-title">Open systems invite better work.</h2>
-        <p>Open source is not only a licence. It is a way to make decisions visible, invite scrutiny and help others build on what already works.</p>
-      </div>
-      <ol class="principle-list">
-        <li>
-          <span class="principle-number">01</span>
-          <h3>Open the source.</h3>
-          <p>Share code, decisions and useful failures when they can be public. Others should be able to learn from the work and improve it.</p>
-        </li>
-        <li>
-          <span class="principle-number">02</span>
-          <h3>Expose the seams.</h3>
-          <p>Prefer explicit contracts, readable configuration and observable behaviour over hidden dependencies.</p>
-        </li>
-        <li>
-          <span class="principle-number">03</span>
-          <h3>Design for exit.</h3>
-          <p>A replacement should be a planned path, not an emergency. Portability belongs in the first sketch.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="open-work" aria-labelledby="open-work-title">
-      <div class="open-work-mark" aria-hidden="true"><img src="assets/logo.png" alt="" width="128" height="128"></div>
-      <div class="open-work-copy">
-        <p class="section-label">04 / The lab is open</p>
-        <h2 id="open-work-title">Build with us.<br>Challenge the work.</h2>
-        <p>Follow the experiments, reuse what helps and open an issue when something can be better.</p>
-      </div>
-      <div class="open-work-actions">
-        <a class="button button-primary" href="https://github.com/chaos-labs-se">Visit Chaos Labs on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="https://github.com/chaos-labs-se/chaos-labs-se.github.io">Read this site's source <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+  <main class="locale-fallback shell" id="main">
+    <h1>Chaos Labs</h1>
+    <p class="locale-links">
+      <a href="/sv/" hreflang="sv" lang="sv">Svenska</a>
+      <span aria-hidden="true"> / </span>
+      <a href="/en/" hreflang="en" lang="en">English</a>
+    </p>
   </main>
-
-  <footer class="site-footer">
-    <p>Chaos Labs © 2026</p>
-    <p>Stockholm / Sweden / Europe</p>
-    <a href="https://github.com/chaos-labs-se/chaos-labs-se.github.io">Source code <span aria-hidden="true">↗</span></a>
-  </footer>
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var storageKey = "chaos-labs-theme";
-      var buttons = document.querySelectorAll("[data-theme-toggle]");
-
-      function applyTheme(theme) {
-        var isDark = theme === "dark";
-        var actionLabel = isDark ? "Switch to light mode" : "Switch to dark mode";
-        root.dataset.theme = isDark ? "dark" : "light";
-        document.querySelector('meta[name="theme-color"]').setAttribute("content", isDark ? "#101722" : "#f3f1eb");
-        buttons.forEach(function (button) {
-          button.setAttribute("aria-label", actionLabel);
-          button.title = actionLabel;
-        });
-      }
-
-      buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-          var theme = root.dataset.theme === "dark" ? "light" : "dark";
-          try {
-            localStorage.setItem(storageKey, theme);
-          } catch (error) {}
-          applyTheme(theme);
-        });
-      });
-
-      applyTheme(root.dataset.theme);
-    }());
-  </script>
 </body>
 </html>
