@@ -18,8 +18,7 @@ on the internet.
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Locale router for the homepage |
-| `sv/` and `en/` | Localized homepages and solutions overviews |
-| `solutions/index.html` | Locale router for the legacy solutions URL |
+| `sv/` and `en/` | Localized homepages |
 | `404.html` | Locale-aware not-found page |
 | `assets/site.css` | Visual design and responsive layouts |
 | `assets/site.js` | Light/dark theme behavior and localized control labels |

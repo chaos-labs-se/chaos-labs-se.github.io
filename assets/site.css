@@ -427,8 +427,7 @@ h1 span {
   object-position: center;
 }
 
-.section-content h2,
-.work-copy h2 {
+.section-content h2 {
   max-width: 16ch;
   margin-bottom: 2rem;
   font-size: clamp(2.6rem, 5vw, 4.8rem);
@@ -536,48 +535,6 @@ h1 span {
 .vision-list p {
   margin-bottom: 0;
   color: var(--dark-muted);
-}
-
-.work-section {
-  padding-block: clamp(4rem, 7vw, 6rem);
-}
-
-.work-panel {
-  display: grid;
-  padding: clamp(2rem, 5vw, 4rem);
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 3rem;
-  align-items: end;
-  border-radius: 1rem;
-  background: var(--accent-soft);
-}
-
-.work-copy h2 {
-  margin: 0 0 1.5rem;
-  font-size: clamp(2.4rem, 4vw, 4rem);
-}
-
-.work-copy > p:last-child {
-  max-width: 36rem;
-  margin-bottom: 0;
-  color: var(--muted);
-}
-
-.work-link {
-  display: flex;
-  min-width: 15rem;
-  padding-block: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  font-family: var(--display);
-  font-weight: 600;
-}
-
-.work-link:hover {
-  color: var(--accent);
 }
 
 .site-footer {
@@ -774,8 +731,7 @@ h1 span {
     gap: 2rem;
   }
 
-  .section-content h2,
-  .work-copy h2 {
+  .section-content h2 {
     max-width: 17ch;
   }
 
@@ -793,16 +749,10 @@ h1 span {
     max-width: 13ch;
   }
 
-  .work-panel,
   .solution-row {
     grid-template-columns: 1fr;
     gap: 2rem;
     align-items: start;
-  }
-
-  .work-link {
-    width: 100%;
-    max-width: 25rem;
   }
 
   .solution-link {
@@ -878,8 +828,7 @@ h1 span {
     padding-block: 4.5rem;
   }
 
-  .section-content h2,
-  .work-copy h2 {
+  .section-content h2 {
     font-size: clamp(2.4rem, 11vw, 3.5rem);
   }
 
@@ -893,15 +842,6 @@ h1 span {
 
   .vision-copy > p {
     font-size: 1.05rem;
-  }
-
-  .work-section {
-    padding-block: 3.5rem;
-  }
-
-  .work-panel {
-    padding: 1.5rem;
-    border-radius: 0.75rem;
   }
 
   .site-footer {

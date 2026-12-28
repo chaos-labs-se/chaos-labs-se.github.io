@@ -16,8 +16,8 @@ they are.
 
 - `/sv/` contains the Swedish site and is the default locale.
 - `/en/` contains the English site.
-- `/` and the legacy `/solutions/` URL inspect the primary browser language.
-  Swedish sends visitors to `/sv/`; every other language sends them to `/en/`.
+- `/` inspects the primary browser language. Swedish sends visitors to `/sv/`;
+  every other language sends them to `/en/`.
 - An unavailable browser language defaults to Swedish. Router pages show
   explicit Swedish and English links when JavaScript is unavailable. Direct
   locale URLs do not redirect, and language links allow manual switching.
@@ -34,8 +34,7 @@ http://localhost:8000/sv/ and http://localhost:8000/en/.
 ## Structure
 
 - `index.html`: locale router for the homepage
-- `sv/` and `en/`: localized homepages and solutions overviews
-- `solutions/index.html`: locale router for the legacy solutions URL
+- `sv/` and `en/`: localized homepages
 - `404.html`: locale-aware not-found page
 - `assets/site.css`: visual design and responsive layouts
 - `assets/site.js`: light/dark theme behavior and localized control labels
