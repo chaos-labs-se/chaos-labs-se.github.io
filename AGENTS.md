@@ -17,9 +17,12 @@ on the internet.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Main page: content and page structure |
-| `404.html` | Not-found page |
+| `index.html` | Locale router for the homepage |
+| `sv/` and `en/` | Localized homepages |
+| `404.html` | Locale-aware not-found page |
 | `assets/site.css` | Visual design and responsive layouts |
+| `assets/locale.js` | Locale detection, redirects and not-found translations |
+| `assets/images/` | Responsive local photography and credit record |
 | `assets/` | Logo, favicon and locally served fonts (SIL OFL 1.1) |
 | `scripts/check_site.py` | Static check of HTML, local resources and internal links |
 | `.github/workflows/site-check.yml` | Runs `scripts/check_site.py` on pull requests |
@@ -45,7 +48,25 @@ on the internet.
   an exploration. Do not invent projects, customers or product claims.
 - **Keep it dependency-free.** No build step, no external requests, no
   third-party fonts or scripts. Fonts are served locally from `assets/fonts/`.
+- **Keep photography licensed and local.** Verify the stock-photo license
+  before use, record its source and photographer in `assets/images/CREDITS.md`,
+  and serve optimized local files with localized alt text. Never hotlink stock
+  images.
+- **Keep the interface monochrome and light-only.** Use neutral black, white
+  and grey for text, buttons, focus states and backgrounds. Do not add theme
+  switching or saved theme preferences. Photography may remain in color, and
+  the static vision band may retain its dark contrast.
+- **Use the selected typefaces.** Public Sans is the display and heading font;
+  Atkinson Hyperlegible Next is the body font. Keep their files and OFL
+  licenses under `assets/fonts/` and do not add third-party font requests.
+- **Preserve localization.** Keep `/sv/` in Swedish and `/en/` in English,
+  including metadata and ARIA labels. `/` routes a primary Swedish browser
+  locale to `/sv/` and every other locale to `/en/`; an unavailable browser
+  language defaults to Swedish. Direct locale URLs must not auto-redirect.
+  Router pages must offer explicit language links without JavaScript. Keep
+  language links and `hreflang` alternates in sync.
 - **Preserve accessibility.** Keep the `lang` attribute, skip link, ARIA
-  labels, focus styles and the light/dark theme support intact.
-- **All content in English.** User-facing text, comments and commit messages
-  are written in English.
+  labels and focus styles intact.
+- **Documentation in English.** Comments, documentation and commit messages
+  are written in English. Public website copy follows the localization rule
+  above.

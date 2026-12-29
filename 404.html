@@ -1,84 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 | Chaos Labs</title>
+  <title data-sv="Sidan hittades inte | Chaos Labs" data-en="Page not found | Chaos Labs">Sidan hittades inte | Chaos Labs</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f3f1eb">
-  <script>
-    (function () {
-      var savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem("chaos-labs-theme");
-      } catch (error) {}
-      var theme = savedTheme === "dark" || savedTheme === "light"
-        ? savedTheme
-        : "light";
-      document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#101722" : "#f3f1eb");
-    }());
-  </script>
+  <meta name="theme-color" content="#f4f4f4">
+  <script src="/assets/locale.js"></script>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=6">
+  <link rel="stylesheet" href="/assets/site.css?v=11">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Chaos Labs, home">
+  <a class="skip" href="#main" data-sv="Hoppa till innehållet" data-en="Skip to content">Hoppa till innehållet</a>
+  <header class="site-header shell">
+    <a class="brand" href="/sv/" data-href-sv="/sv/" data-href-en="/en/" aria-label="Chaos Labs, startsida" data-aria-sv="Chaos Labs, startsida" data-aria-en="Chaos Labs, home">
       <img class="brand-mark" src="/assets/logo.png" alt="" width="42" height="42">
-      <span class="brand-name">CHAOS LABS</span>
-      <span class="brand-location">STHLM / EU</span>
+      <span class="brand-name">Chaos Labs</span>
     </a>
-    <nav aria-label="Page controls">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
-        <span class="theme-toggle-symbol" aria-hidden="true">◐</span>
-        <span class="theme-label-to-dark">Dark</span>
-        <span class="theme-label-to-light">Light</span>
-      </button>
-      <a class="nav-github back-link" href="/"><span class="back-full">Back to the lab</span><span class="back-short">Back</span> <span aria-hidden="true">↗</span></a>
+    <nav class="main-nav" aria-label="Huvudmeny" data-aria-sv="Huvudmeny" data-aria-en="Main navigation">
+      <a class="nav-github" href="/sv/" data-href-sv="/sv/" data-href-en="/en/"><span data-sv="Till startsidan" data-en="Back home">Till startsidan</span> <span aria-hidden="true">→</span></a>
     </nav>
   </header>
-  <main class="error-main" id="main">
-    <p class="eyebrow">Error / 404</p>
-    <h1>This page does not exist.</h1>
-    <p>The address may have changed. The open work is still here.</p>
-    <a class="button button-primary" href="/">Return home <span aria-hidden="true">↗</span></a>
+  <main class="error-main shell" id="main">
+    <h1 data-sv="Sidan hittades inte." data-en="This page does not exist.">Sidan hittades inte.</h1>
+    <p data-sv="Adressen kan ha ändrats. Arbetet finns kvar." data-en="The address may have changed. The work is still here.">Adressen kan ha ändrats. Arbetet finns kvar.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="/sv/" data-href-sv="/sv/" data-href-en="/en/"><span data-sv="Till startsidan" data-en="Return home">Till startsidan</span> <span aria-hidden="true">→</span></a>
+    </div>
   </main>
-  <footer class="site-footer">
+  <footer class="site-footer shell">
     <p>Chaos Labs © 2026</p>
-    <p>Stockholm / Sweden / Europe</p>
-    <a href="/">Home</a>
+    <p data-sv="Stockholm / Sverige / Europa" data-en="Stockholm / Sweden / Europe">Stockholm / Sverige / Europa</p>
+    <a href="/sv/" data-href-sv="/sv/" data-href-en="/en/" data-sv="Startsida" data-en="Home">Startsida</a>
   </footer>
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var storageKey = "chaos-labs-theme";
-      var buttons = document.querySelectorAll("[data-theme-toggle]");
-
-      function applyTheme(theme) {
-        var isDark = theme === "dark";
-        var actionLabel = isDark ? "Switch to light mode" : "Switch to dark mode";
-        root.dataset.theme = isDark ? "dark" : "light";
-        document.querySelector('meta[name="theme-color"]').setAttribute("content", isDark ? "#101722" : "#f3f1eb");
-        buttons.forEach(function (button) {
-          button.setAttribute("aria-label", actionLabel);
-          button.title = actionLabel;
-        });
-      }
-
-      buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-          var theme = root.dataset.theme === "dark" ? "light" : "dark";
-          try {
-            localStorage.setItem(storageKey, theme);
-          } catch (error) {}
-          applyTheme(theme);
-        });
-      });
-
-      applyTheme(root.dataset.theme);
-    }());
-  </script>
 </body>
 </html>
